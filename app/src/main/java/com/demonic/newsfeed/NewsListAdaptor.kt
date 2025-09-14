@@ -1,32 +1,58 @@
 package com.demonic.newsfeed
 
+import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
 
-class NewsListAdaptor: RecyclerView.Adapter<NewsViewHolder>() {
+class NewsListAdaptor(private val listener: NewsItemClicked): RecyclerView.Adapter<NewsViewHolder>() {
+    private val items: ArrayList<News> = ArrayList()
+
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int
     ): NewsViewHolder {
-        TODO("Not yet implemented")
+        val view = LayoutInflater.from(parent.context).inflate(R.layout.item_news, parent, false)
+        val viewHolder = NewsViewHolder(view)
+        view.setOnClickListener {
+            listener.onItemClicked(items[viewHolder.adapterPosition])
+        }
+        return viewHolder
     }
 
     override fun onBindViewHolder(
         holder: NewsViewHolder,
         position: Int
     ) {
-        TODO("Not yet implemented")
+        val currentItem = items[position]
+        holder.titleView.text =  currentItem.title
+        holder.author.text = currentItem.author
+        Glide.with(holder.itemView.context).load(currentItem.urlToImage).into(holder.image)
     }
 
     override fun getItemCount(): Int {
-        TODO("Not yet implemented")
+        return items.size
+    }
+
+    fun updateNews(updatedNews: ArrayList<News>){
+        items.clear()
+        items.addAll(updatedNews)
+
+        notifyDataSetChanged()
     }
 
 }
 
 class NewsViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
     var titleView: TextView = itemView.findViewById(R.id.title)
+    var image: ImageView = itemView.findViewById(R.id.image)
+    var author: TextView = itemView.findViewById(R.id.author)
 
+}
+
+interface NewsItemClicked {
+    fun onItemClicked(item: News)
 }
