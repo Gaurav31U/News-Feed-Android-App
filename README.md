@@ -61,7 +61,7 @@ To build and run this project yourself, follow these steps:
 
 1.  **Clone the repository:**
     ```sh
-    git clone https://github.com/your-username/NewsFeed.git
+    git clone https://github.com/Gaurav31U/News-Feed-Android-App.git
     ```
 2.  **Open in Android Studio:**
     Open the cloned directory in Android Studio.
@@ -88,4 +88,5 @@ You can download and install the latest version of the app directly on your Andr
 *   **Volley**: For making robust and efficient network requests.
 *   **Glide**: For loading and caching images from URLs.
 *   **Chrome Custom Tabs**: For a better in-app browsing experience.
+
 
