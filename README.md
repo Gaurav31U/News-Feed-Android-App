@@ -10,7 +10,7 @@ Here's a look at the application in action. The main screen displays the news ar
 
 | Main Screen | Article View |
 | :---: | :---: |
-| <img src="./ss1/jpg" alt="Main Screen" width="200"/> | <img src="./ss2.jpg" alt="Article View" width="200"/> |
+| <img src="./ss1.jpg" alt="Main Screen" width="200"/> | <img src="./ss2.jpg" alt="Article View" width="200"/> |
 
 ## Features
 
@@ -88,3 +88,4 @@ You can download and install the latest version of the app directly on your Andr
 *   **Volley**: For making robust and efficient network requests.
 *   **Glide**: For loading and caching images from URLs.
 *   **Chrome Custom Tabs**: For a better in-app browsing experience.
+
